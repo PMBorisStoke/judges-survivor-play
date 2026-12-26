@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Book of Judges downloads</title>
+<style>body{margin:0;background:#2e2c5c;color:#f3e6c8;font:17px/1.6 Georgia,serif;padding:40px 6vw}
+a{color:#f6c34d}h1{font-size:34px;margin:0 0 4px}.b{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:14px 0;padding:16px 20px;background:#5a3a1c;border:2px solid #b08850;border-radius:10px;text-decoration:none;color:#fff;max-width:460px}
+small{color:#cbb894}</style></head><body>
+<h1>The Book of Judges</h1><p>Alpha 0.1.0 &middot; built December 26, 2026 from the same code as the <a href="../">browser version</a>.</p>
+<button class="b" data-name="JudgesSurvivor-Alpha-0.1.0-Windows.zip" data-pieces="JudgesSurvivor-Alpha-0.1.0-Windows.zip.00 JudgesSurvivor-Alpha-0.1.0-Windows.zip.01 JudgesSurvivor-Alpha-0.1.0-Windows.zip.02 JudgesSurvivor-Alpha-0.1.0-Windows.zip.03 JudgesSurvivor-Alpha-0.1.0-Windows.zip.04">Download for Windows</button>
+<button class="b" data-name="JudgesSurvivor-Alpha-0.1.0-Mac.zip" data-pieces="JudgesSurvivor-Alpha-0.1.0-Mac.zip.00 JudgesSurvivor-Alpha-0.1.0-Mac.zip.01 JudgesSurvivor-Alpha-0.1.0-Mac.zip.02 JudgesSurvivor-Alpha-0.1.0-Mac.zip.03 JudgesSurvivor-Alpha-0.1.0-Mac.zip.04 JudgesSurvivor-Alpha-0.1.0-Mac.zip.05">Download for Mac</button>
+<p><small>Windows: unzip and run JudgesSurvivor.exe (if SmartScreen warns, choose More info, then Run anyway).<br>
+Mac: unzip, then right-click the app and choose Open the first time, because it isn't from the App Store.</small></p>
+<script>
+document.querySelectorAll('button').forEach(function (b) {
+  var label = b.textContent;
+  b.onclick = async function () {
+    b.disabled = true;
+    try {
+      var parts = [], got = 0;
+      for (var piece of b.dataset.pieces.split(' ')) {
+        var r = await fetch(piece, {cache: 'no-cache'});
+        if (!r.ok) throw new Error(r.status);
+        var reader = r.body.getReader();
+        for (;;) {
+          var step = await reader.read();
+          if (step.done) break;
+          parts.push(step.value); got += step.value.length;
+          b.textContent = 'Downloading: ' + Math.round(got / 1e6) + ' MB';
+        }
+      }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(parts, {type: 'application/zip'}));
+      a.download = b.dataset.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      b.textContent = 'Done. Look in your Downloads folder.';
+    } catch (e) {
+      b.textContent = label + ' (that stopped halfway, click to try again)';
+    }
+    b.disabled = false;
+  };
+});
+</script>
+</body></html>
